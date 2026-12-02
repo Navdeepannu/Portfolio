@@ -1,11 +1,8 @@
 {
   "semi": false,
   "tabWidth": 2,
-  "printWidth": 100,
+  "printWidth": 96,
   "singleQuote": true,
   "trailingComma": "all",
-  "bracketSpacing": true,
-  "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindFunctions": ["clsx", "cn", "cva"],
-  "tailwindStylesheet": "./src/app/globals.css"
+  "bracketSpacing": true
 }

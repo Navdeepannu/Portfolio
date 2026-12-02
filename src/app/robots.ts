@@ -1,17 +1,6 @@
 import type { MetadataRoute } from 'next'
-
-import { SITE_ORIGINS } from '@/config/site-origins'
+import { profile } from '@/content/portfolio'
 
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/', '/demo', '/ui/'],
-      },
-    ],
-    sitemap: `${SITE_ORIGINS.portfolio}/sitemap.xml`,
-    host: SITE_ORIGINS.portfolio,
-  }
+  return { rules: { userAgent: '*', allow: '/' }, sitemap: `${profile.url}/sitemap.xml` }
 }

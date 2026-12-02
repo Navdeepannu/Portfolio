@@ -1,22 +1,28 @@
 import type { NextConfig } from 'next'
 
+const navui = 'https://www.navui.dev'
+
 const nextConfig: NextConfig = {
   devIndicators: false,
-  images: {
-    remotePatterns: [
+  async redirects() {
+    return [
+      // Preserve old bookmarks without serving NavUI from this application.
       {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
+        source: '/:path*',
+        has: [{ type: 'host', value: 'ui.navdeepsingh.dev' }],
+        destination: `${navui}/:path*`,
+        permanent: true,
       },
+      { source: '/ui/:path*', destination: `${navui}/:path*`, permanent: true },
+      { source: '/r/:path*', destination: `${navui}/r/:path*`, permanent: true },
       {
-        protocol: 'https',
-        hostname: 'p1r7j2dwef.ufs.sh',
+        source: '/components/:path*',
+        destination: `${navui}/components/:path*`,
+        permanent: true,
       },
-      {
-        protocol: 'https',
-        hostname: 'assets.navdeepsingh.dev',
-      },
-    ],
+      { source: '/blocks/:path*', destination: `${navui}/blocks/:path*`, permanent: true },
+      { source: '/projects', destination: '/#work', permanent: false },
+    ]
   },
 }
 

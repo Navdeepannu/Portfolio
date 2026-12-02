@@ -1,69 +1,50 @@
-import type { Viewport } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { GeistSans } from 'geist/font/sans'
+import { GeistMono } from 'geist/font/mono'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { Geist, Geist_Mono, Inter, Schibsted_Grotesk, Caveat } from 'next/font/google'
-
-import { TooltipProvider } from '@/components/ui/tooltip'
-import { Toaster } from '@/components/ui/sonner'
-import { ThemeProvider } from '@/components/shared/theme-provider'
-import { portfolioMetadata } from '@/config/sites'
+import { profile } from '@/content/portfolio'
 import './globals.css'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-})
+const title = 'Navdeep Singh — Design Engineer & Frontend Developer'
+const description =
+  'Toronto-based design engineer building accessible React interfaces, design systems, and thoughtful digital products.'
 
-const caveat = Caveat({
-  variable: '--font-caveat',
-  subsets: ['latin'],
-})
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
-
-const inter = Inter({
-  variable: '--font-inter',
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin'],
-})
-
-const schibsted = Schibsted_Grotesk({
-  variable: '--font-schibsted-grotesk',
-  subsets: ['latin'],
-})
-
-export const metadata = portfolioMetadata
+export const metadata: Metadata = {
+  metadataBase: new URL(profile.url),
+  title,
+  description,
+  authors: [{ name: profile.name, url: profile.url }],
+  alternates: { canonical: '/' },
+  openGraph: {
+    title,
+    description,
+    type: 'website',
+    url: profile.url,
+    siteName: profile.name,
+    images: ['/projects/navui.webp'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: ['/projects/navui.webp'],
+  },
+}
 
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fdfdfc' },
-    { media: '(prefers-color-scheme: dark)', color: '#101010' },
+    { media: '(prefers-color-scheme: light)', color: '#f9f9f7' },
+    { media: '(prefers-color-scheme: dark)', color: '#101110' },
   ],
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      data-scroll-behavior="smooth"
-      className={`${geistSans.variable} [&.dark]:bg-[#101010] ${geistMono.variable} ${schibsted.variable} ${inter.variable} ${caveat.variable} h-full scroll-smooth antialiased`}
-    >
-      <body className="flex min-h-full flex-col">
-        <ThemeProvider>
-          <TooltipProvider>
-            <Toaster />
-            {children}
-          </TooltipProvider>
-        </ThemeProvider>
-
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body>
+        {children}
         <Analytics />
         <SpeedInsights />
       </body>
