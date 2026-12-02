@@ -22,13 +22,11 @@ export const metadata: Metadata = {
     type: 'website',
     url: profile.url,
     siteName: profile.name,
-    images: ['/projects/navui.webp'],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title,
     description,
-    images: ['/projects/navui.webp'],
   },
 }
 

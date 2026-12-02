@@ -136,3 +136,57 @@ export const capabilities = [
   ['Motion & interaction', 'Motion, CSS transitions, keyboard and focus states'],
   ['Product delivery', 'Node.js, PostgreSQL, Git, Vercel'],
 ] as const
+
+export type SearchLink = {
+  id: string
+  label: string
+  href: string
+  keywords?: string[]
+}
+
+export const profileLinks: SearchLink[] = [
+  { id: 'github', label: 'GitHub', href: profile.github, keywords: ['code', 'open source'] },
+  {
+    id: 'email',
+    label: 'Email',
+    href: `mailto:${profile.email}`,
+    keywords: ['contact', 'message'],
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    href: profile.linkedin,
+    keywords: ['career', 'profile'],
+  },
+  { id: 'resume', label: 'Resume', href: profile.resume, keywords: ['cv', 'experience'] },
+  { id: 'x', label: 'X', href: profile.x, keywords: ['twitter'] },
+]
+
+// Only real destinations are searchable while the landing page is being rebuilt.
+export const searchGroups: { heading: string; items: SearchLink[] }[] = [
+  { heading: 'Links', items: profileLinks },
+  {
+    heading: 'Projects',
+    items: projects.flatMap((project) =>
+      project.href
+        ? [
+            {
+              id: project.name,
+              label: project.name,
+              href: project.href,
+              keywords: [project.kind, ...project.stack],
+            },
+          ]
+        : [],
+    ),
+  },
+  {
+    heading: 'Open source',
+    items: contributions.map((item) => ({
+      id: item.href,
+      label: item.title,
+      href: item.href,
+      keywords: [item.description, 'Kaneo'],
+    })),
+  },
+]
