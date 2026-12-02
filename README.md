@@ -1,9 +1,9 @@
 # Navdeep Singh — Portfolio
 
-A single-page portfolio highlighting selected client work, independent products, and open-source interface engineering. Built with Next.js, React, TypeScript, and plain CSS; no external services are required for rendering.
+A deliberately minimal portfolio foundation, ready for the next design pass. The landing canvas is empty; the header, GitHub link, searchable command palette and profile links remain functional. No NavUI application or registry code is served here.
 
 - Portfolio: https://navdeepsingh.dev
-- NavUI: https://navui.dev (a separate project and repository)
+- NavUI: https://navui.dev (separate repository)
 
 ## Development
 
@@ -16,6 +16,10 @@ bun run check
 bun run build
 ```
 
-Project descriptions and links live in `src/content/portfolio.ts`. Place approved screenshots in `public/projects` and update the associated project entry. The old NavUI host and registry routes only redirect; there is no registry, shared application, or host rewrite in this repository.
+- `src/app/page.tsx`: minimal landing shell.
+- `src/app/globals.css`: small set of global tokens and shell / command menu styles.
+- `src/components/command-menu.tsx`: portfolio-specific search (click Search or press Cmd/Ctrl+K).
+- `src/content/portfolio.ts`: existing profile, project, and exploration data retained for the next portfolio design.
+- `public/projects` and `public/resume`: existing work previews and resume, preserved for reuse.
 
-Production is intended to run on Vercel with navdeepsingh.dev as its custom domain.
+The old NavUI hostname and registry paths only redirect to the independent website. Production deployment and domain configuration are separate from this codebase.

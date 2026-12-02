@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: '/blocks/:path*', destination: `${navui}/blocks/:path*`, permanent: true },
-      { source: '/projects', destination: '/#work', permanent: false },
+      { source: '/projects', destination: '/', permanent: false },
     ]
   },
 }
