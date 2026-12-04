@@ -4,6 +4,7 @@ const navui = 'https://www.navui.dev'
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  experimental: { viewTransition: true },
   async redirects() {
     return [
       // Preserve old bookmarks without serving NavUI from this application.
