@@ -13,6 +13,8 @@ export const profile = {
 type Preview = {
   src: string
   alt: string
+  width: number
+  height: number
   tone: 'neutral' | 'blue' | 'green'
 }
 
@@ -40,6 +42,8 @@ export const projects: readonly Project[] = [
     stack: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS'],
     preview: {
       src: '/projects/navui.webp',
+      width: 1600,
+      height: 871,
       alt: 'NavUI library homepage and reusable interface previews',
       tone: 'neutral',
     },
@@ -55,6 +59,8 @@ export const projects: readonly Project[] = [
     stack: ['Next.js', 'React', 'Tailwind CSS'],
     preview: {
       src: '/projects/cablelink.webp',
+      width: 1600,
+      height: 883,
       alt: 'CableLink Solutions marketing homepage with service navigation and cabling illustration',
       tone: 'blue',
     },
@@ -71,6 +77,8 @@ export const projects: readonly Project[] = [
     stack: ['React', 'TypeScript', 'Next.js'],
     preview: {
       src: '/projects/invora.webp',
+      width: 1600,
+      height: 1235,
       alt: 'Invora website and invoice editor with a live document preview',
       tone: 'green',
     },
@@ -95,24 +103,32 @@ export const explorations = [
     title: 'Healthcare landing page',
     type: 'Marketing block',
     src: '/projects/healthcare.webp',
+    width: 1600,
+    height: 888,
     alt: 'Dark healthcare landing-page design with a mobile app preview',
   },
   {
     title: 'AI workspace',
     type: 'Marketing block',
     src: '/projects/workspace.webp',
+    width: 1567,
+    height: 1600,
     alt: 'Light AI workspace landing-page concept with a dashboard preview',
   },
   {
     title: 'Animated tabs',
     type: 'Interaction pattern',
     src: '/projects/animated-tabs.webp',
+    width: 1600,
+    height: 910,
     alt: 'Animated tabs component preview',
   },
   {
     title: 'Feature layout',
     type: 'Page block',
     src: '/projects/features.webp',
+    width: 1600,
+    height: 910,
     alt: 'Responsive feature-section design',
   },
 ] as const
